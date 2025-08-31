@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Memory Letter</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+      overflow: hidden;
+      font-family: 'Dancing Script', cursive;
+    }
+    .envelope {
+      width: 200px;
+      height: 120px;
+      background: #fdfdfd;
+      position: relative;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    .envelope:before, .envelope:after {
+      content: '';
+      position: absolute;
+      border-style: solid;
+      border-width: 60px 100px;
+      border-color: transparent transparent #fdfdfd transparent;
+      top: -60px;
+      left: 0;
+    }
+    .letter {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #fffefc url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+      padding: 60px;
+      box-sizing: border-box;
+      overflow-y: auto;
+      font-size: 1.5rem;
+      line-height: 1.8;
+      z-index: 10;
+    }
+    .show {
+      display: block !important;
+      animation: fadeIn 1s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+    .typewriter p {
+      overflow: hidden;
+      white-space: pre-wrap;
+      border-right: .15em solid #000;
+      animation: typing 6s steps(100, end) forwards;
+    }
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+    .balloon {
+      position: absolute;
+      bottom: -50px;
+      font-size: 2rem;
+      animation: floatUp 10s linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-120vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="envelope" onclick="openLetter()"></div>
+
+  <div class="letter" id="letter">
+    <div class="typewriter">
+      <p id="text"></p>
+    </div>
+  </div>
+
+  <script>
+    const text = `you can look back to the memories you once shared with that person without wanting them back in your life.
+
+most of the time, it’s the memories that keep us holding back—to feel and have those relapses of things you got used to and things that you could’ve done or do with that person. yet, it doesn’t mean that we wished or want them back in our life.
+
+reminiscing the memories comes with the person who you were with while making those moments. it was bound to happen—something we can’t avoid. despite the fact that they once hurt us, our minds will automatically remember them once a sudden memory comes up.
+
+there will be a time that we can’t help but to be drowned by the memories of them—move on or not. it’s inevitable, thinking of things that could’ve possibly happened if fate was on your side.
+
+yet, it won’t change the fact that it will forever stay a memory—a page in your life that maybe, one day you will reread again. trying to keep that one moment of your life to feel alive.`;
+
+    function openLetter() {
+      document.getElementById("letter").classList.add("show");
+      typeWriter();
+      spawnBalloons();
+    }
+
+    let i = 0;
+    function typeWriter() {
+      if (i < text.length) {
+        document.getElementById("text").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 20); // fast typing speed
+      }
+    }
+
+    function spawnBalloons() {
+      setInterval(() => {
+        const balloon = document.createElement("div");
+        balloon.className = "balloon";
+        balloon.innerText = Math.random() > 0.5 ? "🤍" : "🥸";
+        balloon.style.left = Math.random() * 100 + "vw";
+        balloon.style.fontSize = (Math.random() * 2 + 1) + "rem";
+        document.body.appendChild(balloon);
+        setTimeout(() => balloon.remove(), 10000);
+      }, 500);
+    }
+  </script>
+</body>
+</html>
